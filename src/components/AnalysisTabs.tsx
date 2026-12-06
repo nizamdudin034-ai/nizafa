@@ -87,7 +87,7 @@ export type AnalysisData = {
 type Tab = "title" | "thumbnail" | "seo" | "preview";
 
 function scoreColor(score: number): string {
-  if (score >= 80) return "var(--teal-600)";
+  if (score >= 80) return "var(--green-600)";
   if (score >= 60) return "#b45309";
   return "#b91c1c";
 }
@@ -436,7 +436,7 @@ export default function AnalysisTabs({ data }: { data: AnalysisData }) {
                 thumbnail text, so adding it would drop the match below 95%.
               </p>
               {saReached95 > 0 ? (
-                <p className="small" style={{ color: "var(--teal-600)", marginTop: 0 }}>
+                <p className="small" style={{ color: "var(--green-600)", marginTop: 0 }}>
                   ✓ {saReached95} of these reach 95%+ match with the
                   description, script and thumbnail.
                 </p>
@@ -499,7 +499,7 @@ export default function AnalysisTabs({ data }: { data: AnalysisData }) {
               </p>
               {extMsg ? (
                 <div style={{ marginTop: 12 }}>
-                  <p className="small" style={{ color: "var(--teal-600)", marginTop: 0, marginBottom: 6 }}>{extMsg}</p>
+                  <p className="small" style={{ color: "var(--green-600)", marginTop: 0, marginBottom: 6 }}>{extMsg}</p>
                   <p style={{ margin: 0, fontWeight: 600 }}>{extCurrentTitle}</p>
                   <button
                     type="button"
@@ -849,7 +849,7 @@ export default function AnalysisTabs({ data }: { data: AnalysisData }) {
               Tags are saved in your Nizafa pack — copy them into YouTube
               Studio to publish them on the video.
             </p>
-            {tagMsg ? <p className="small" style={{ color: "var(--teal-600)", marginTop: 8, marginBottom: 0 }}>{tagMsg}</p> : null}
+            {tagMsg ? <p className="small" style={{ color: "var(--green-600)", marginTop: 8, marginBottom: 0 }}>{tagMsg}</p> : null}
             {tagErr ? <p className="error small" style={{ marginTop: 8, marginBottom: 0 }}>{tagErr}</p> : null}
           </div>
 
@@ -893,7 +893,7 @@ export default function AnalysisTabs({ data }: { data: AnalysisData }) {
 
           <div className="section-head" style={{ marginTop: 20 }}>
             <h2 style={{ marginBottom: 0 }}>Actionable items</h2>
-            <strong style={{ color: checklist.total >= checklist.max * 0.6 ? "var(--teal-600)" : "#b91c1c" }}>
+            <strong style={{ color: checklist.total >= checklist.max * 0.6 ? "var(--green-600)" : "#b91c1c" }}>
               {checklist.total}/{checklist.max}
             </strong>
           </div>

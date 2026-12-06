@@ -162,7 +162,6 @@ export default function SettingsPage() {
   return (
     <>
       <section className="hero">
-        <div className="kicker">Settings</div>
         <h1>Your account &amp; setup</h1>
         <p className="muted">
           Service status, sign-in, channel connect, API keys and — for the

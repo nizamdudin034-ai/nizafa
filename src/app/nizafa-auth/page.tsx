@@ -71,7 +71,6 @@ export default function NizafaAuthPage({
   return (
     <>
       <section className="hero">
-        <div className="kicker">YouTube channel connect</div>
         <h1>Connecting your channel…</h1>
       </section>
 

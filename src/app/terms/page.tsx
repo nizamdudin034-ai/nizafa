@@ -2,7 +2,6 @@ export default function TermsPage() {
   return (
     <>
       <section className="hero">
-        <div className="kicker">Nizafa</div>
         <h1>Terms of Service</h1>
         <p className="muted">Last updated: 15 November 2026.</p>
       </section>

@@ -2,7 +2,6 @@ export default function PrivacyPage() {
   return (
     <>
       <section className="hero">
-        <div className="kicker">Nizafa</div>
         <h1>Privacy Policy</h1>
         <p className="muted">Last updated: 15 November 2026.</p>
       </section>

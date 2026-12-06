@@ -124,7 +124,6 @@ export default function PlansPage() {
   return (
     <>
       <section className="hero">
-        <div className="kicker">Plans &amp; billing</div>
         <h1>Choose a plan</h1>
         <p className="muted">
           Start free. Upgrade when you are ready — pay with {methodsLabel},
@@ -146,12 +145,13 @@ export default function PlansPage() {
         <div className="grid grid-3">
           {PLANS.map((p) => (
             <article
-              className="card"
+              className={`card ${p.id === "pro" ? "plan-pro" : ""}`}
               key={p.id}
-              style={currentPlan === p.id ? { borderColor: "var(--gold)", borderWidth: 2 } : undefined}
+              style={currentPlan === p.id ? { borderColor: "var(--orange)", borderWidth: 2 } : undefined}
             >
+              {p.id === "pro" ? <span className="stamp stamp-pro plan-flag">Most popular</span> : null}
               <h2>{p.name}</h2>
-              <p className="stat-num" style={{ margin: "4px 0" }}>
+              <p className="plan-price" style={{ margin: "4px 0" }}>
                 {p.pricePkr === 0 ? "Free" : `Rs ${p.pricePkr.toLocaleString()}`}
               </p>
               <p className="small muted">
@@ -189,12 +189,12 @@ export default function PlansPage() {
             <h3>Where to send the payment</h3>
             <p className="small">
               <strong>Easypaisa:</strong>{" "}
-              {info ? (info.easypaisaSet ? info.easypaisaNumber : "not set yet") : "Loading…"}
+              {info ? (info.easypaisaSet ? info.easypaisaNumber : "The owner hasn't published an Easypaisa number yet — Stripe works now.") : "Loading…"}
               {info?.easypaisaSet ? <CopyButton text={info.easypaisaNumber} /> : null}
             </p>
             <p className="small">
               <strong>JazzCash:</strong>{" "}
-              {info ? (info.jazzcashSet ? info.jazzcashNumber : "not set yet") : "Loading…"}
+              {info ? (info.jazzcashSet ? info.jazzcashNumber : "JazzCash isn't set up yet — use Easypaisa or Stripe.") : "Loading…"}
               {info?.jazzcashSet ? <CopyButton text={info.jazzcashNumber} /> : null}
             </p>
             {info?.paymentNote ? <p className="small muted">{info.paymentNote}</p> : null}
@@ -212,8 +212,9 @@ export default function PlansPage() {
                 <div>
                   <label className="label" htmlFor="pay-plan">Plan</label>
                   <select id="pay-plan" className="input" value={plan} onChange={(e) => setPlan(e.target.value as PlanId)}>
-                    <option value="pro">Pro — Rs 1,500 / month</option>
-                    <option value="team">Team — Rs 7,499 / month</option>
+                    {PLANS.filter((p) => p.id !== "free").map((p) => (
+                      <option key={p.id} value={p.id}>{p.name} — Rs {p.pricePkr.toLocaleString()} / month</option>
+                    ))}
                   </select>
                 </div>
                 <div>

@@ -4,6 +4,10 @@ import { fetchTrendsAll, type TrendItem } from "@/lib/trends";
 
 // GET /api/trending — today's Google Trends snapshot (US + Pakistan).
 // Cached in Supabase once per day; the home page never waits on a live fetch.
+// Always dynamic: the snapshot changes daily and the handler needs the
+// service-role key at runtime — it must never be prerendered at build time.
+export const dynamic = "force-dynamic";
+
 export async function GET() {
   if (!isSupabaseConfigured()) {
     // No DB yet: try a live fetch, return what we get (or an empty list).

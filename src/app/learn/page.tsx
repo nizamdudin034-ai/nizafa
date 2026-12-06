@@ -9,19 +9,6 @@ import { useEffect, useState } from "react";
 import { LESSONS, lessonDuration } from "@/lib/academy";
 import { SectionTitle, EmptyState } from "@/components/ui";
 
-const GRADIENTS = [
-  "linear-gradient(135deg, #0b4f46, #12a08a)",
-  "linear-gradient(135deg, #1e3a8a, #2563eb)",
-  "linear-gradient(135deg, #7c2d12, #ea580c)",
-  "linear-gradient(135deg, #4c1d95, #7c3aed)",
-  "linear-gradient(135deg, #831843, #db2777)",
-  "linear-gradient(135deg, #14532d, #16a34a)",
-  "linear-gradient(135deg, #78350f, #d97706)",
-  "linear-gradient(135deg, #0f766e, #06b6d4)",
-  "linear-gradient(135deg, #1e1b4b, #4338ca)",
-  "linear-gradient(135deg, #3f3f46, #71717a)",
-];
-
 export default function LearnPage() {
   const [done, setDone] = useState<Set<string>>(new Set());
   const [signedIn, setSignedIn] = useState<boolean | null>(null);
@@ -108,7 +95,6 @@ export default function LearnPage() {
                 type="button"
                 role="listitem"
                 className={`learn-card ${active ? "learn-card-active" : ""}`}
-                style={{ background: GRADIENTS[i % GRADIENTS.length] }}
                 onClick={() => setOpenId(l.id)}
                 aria-pressed={active}
               >
@@ -143,7 +129,7 @@ export default function LearnPage() {
               checked={done.has(open.id)}
               onChange={() => toggle(open.id)}
               disabled={signedIn === false}
-              style={{ width: 20, height: 20, accentColor: "var(--teal-700)" }}
+              style={{ width: 20, height: 20, accentColor: "var(--green-700)" }}
             />
             <span style={{ fontWeight: 700 }}>
               {done.has(open.id) ? "✓ Completed" : "Mark as complete"}

@@ -139,7 +139,7 @@
 
 .callBtn {
   margin-left: auto;
-  background: var(--teal-700);
+  background: var(--green-700);
   color: #fff;
   border: none;
   border-radius: 999px;
@@ -201,7 +201,7 @@
 
 .msgUser {
   align-self: flex-end;
-  background: var(--teal-700);
+  background: var(--green-700);
   color: #fff;
   border-bottom-right-radius: 4px;
 }
@@ -353,8 +353,8 @@
 }
 
 .sendBtn {
-  background: var(--gold);
-  border-color: var(--gold);
+  background: var(--orange);
+  border-color: var(--orange);
   color: #231a00;
 }
 

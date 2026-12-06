@@ -1,9 +1,26 @@
 import type { Metadata, Viewport } from "next";
+import { Archivo, Courier_Prime } from "next/font/google";
 import "./globals.css";
 import Nav from "@/components/Nav";
 import SiteFooter from "@/components/SiteFooter";
 import ThemeScript from "@/components/ThemeScript";
 import PwaRegister from "@/components/PwaRegister";
+
+// Receipt world faces: Archivo (grotesk, display + body) and Courier Prime
+// (mono, receipt numerals and line items). Neither is a training-data
+// default; both fit a printed receipt.
+const archivo = Archivo({
+  subsets: ["latin"],
+  weight: ["400", "500", "600", "700", "800", "900"],
+  variable: "--font-display",
+  display: "swap",
+});
+const courierPrime = Courier_Prime({
+  subsets: ["latin"],
+  weight: ["400", "700"],
+  variable: "--font-mono",
+  display: "swap",
+});
 
 export const metadata: Metadata = {
   title: "Nizafa — YouTube SEO & Growth Tool",
@@ -14,7 +31,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#0b4f46",
+  themeColor: "#006b36",
   width: "device-width",
   initialScale: 1,
 };
@@ -25,7 +42,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en" suppressHydrationWarning>
+    <html lang="en" suppressHydrationWarning className={`${archivo.variable} ${courierPrime.variable}`}>
       <head>
         <ThemeScript />
       </head>

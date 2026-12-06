@@ -57,15 +57,6 @@ type IdeaRec = {
   disclaimer: string;
 };
 
-const GRADIENTS = [
-  "linear-gradient(135deg, #0b4f46, #12a08a)",
-  "linear-gradient(135deg, #1e3a8a, #2563eb)",
-  "linear-gradient(135deg, #7c2d12, #ea580c)",
-  "linear-gradient(135deg, #4c1d95, #7c3aed)",
-  "linear-gradient(135deg, #831843, #db2777)",
-  "linear-gradient(135deg, #14532d, #16a34a)",
-];
-
 function keyOf(title: string): string {
   return title.trim().toLowerCase();
 }
@@ -295,7 +286,6 @@ export default function CreatePage({
                 href={`/generate?topic=${encodeURIComponent(s.title)}`}
                 className="create-saved-card"
                 role="listitem"
-                style={{ background: GRADIENTS[i % GRADIENTS.length] }}
               >
                 <span className="create-saved-title">{s.title}</span>
                 <span className="create-saved-pred">View prediction: {s.prediction}</span>
@@ -374,7 +364,6 @@ export default function CreatePage({
                 key={`${c.videoId}-${c.comment.slice(0, 40)}`}
                 className="create-comment-card"
                 role="listitem"
-                style={{ background: GRADIENTS[(i + 2) % GRADIENTS.length] }}
               >
                 <span className="create-comment-quote" aria-hidden="true">“</span>
                 <span className="create-comment-text">{c.comment}</span>
@@ -477,7 +466,6 @@ export default function CreatePage({
                   key={t.title}
                   className="create-topic-card"
                   role="listitem"
-                  style={{ background: GRADIENTS[(i + 1) % GRADIENTS.length] }}
                 >
                   <span className="create-topic-title">{t.title}</span>
                   <span className="create-topic-meta">
@@ -591,7 +579,6 @@ export default function CreatePage({
                 href={`/generate?topic=${encodeURIComponent(g.title)}`}
                 className="create-gap-card"
                 role="listitem"
-                style={{ background: GRADIENTS[(i + 3) % GRADIENTS.length] }}
               >
                 <span className="create-topic-title">{g.title}</span>
                 <span className="create-topic-meta">

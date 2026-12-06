@@ -545,7 +545,6 @@ export default function ThumbnailsPage() {
   return (
     <>
       <section className="hero">
-        <div className="kicker">Thumbnail Studio</div>
         <h1>Thumbnails that get the click</h1>
         <p className="muted">
           Generate a cinematic image from a prompt — the prompt includes the

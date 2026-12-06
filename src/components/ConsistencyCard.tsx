@@ -153,7 +153,7 @@ export default function ConsistencyCard({
         want it.
       </p>
       {reached95 > 0 ? (
-        <p className="small" style={{ color: "var(--teal-600)", marginTop: 0 }}>
+        <p className="small" style={{ color: "var(--green-600)", marginTop: 0 }}>
           ✓ {reached95} of these reach 95%+ match with the description,
           script and thumbnail.
         </p>
@@ -209,7 +209,7 @@ export default function ConsistencyCard({
       </p>
       {message ? (
         <div style={{ marginTop: 12 }}>
-          <p className="small" style={{ color: "var(--teal-600)", marginTop: 0, marginBottom: 6 }}>{message}</p>
+          <p className="small" style={{ color: "var(--green-600)", marginTop: 0, marginBottom: 6 }}>{message}</p>
           <p style={{ margin: 0, fontWeight: 600 }}>{data.currentTitle}</p>
           <button
             type="button"

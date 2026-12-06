@@ -5,6 +5,7 @@ import { SectionTitle, EmptyState } from "@/components/ui";
 import ConnectChannel from "@/components/ConnectChannel";
 import OnboardingTour from "@/components/OnboardingTour";
 import HomeShell from "@/components/HomeShell";
+import LandingPage from "@/components/LandingPage";
 import ConsistencyCard, { type ConsistencyInitial } from "@/components/ConsistencyCard";
 import TagsCard from "@/components/TagsCard";
 import LatestVideoCard, { type LatestVideoData } from "@/components/LatestVideoCard";
@@ -88,6 +89,13 @@ export default async function Home({
   searchParams: { channel?: string };
 }) {
   const user = await getSessionUser();
+
+  // Signed-out visitors get the landing page (the receipt). The dashboard
+  // below is for signed-in users only.
+  if (!user) {
+    return <LandingPage />;
+  }
+
   const configured = isSupabaseConfigured();
 
   let channels: ChannelRow[] = [];
@@ -288,7 +296,6 @@ export default async function Home({
       {configured && channels.length === 0 ? (
         <>
           <section className="hero">
-            <div className="kicker">Nizafa · YouTube SEO &amp; Growth Tool</div>
             <h1>Grow your YouTube channel</h1>
             <p className="muted">
               Real stats from the YouTube Data API, trending topics, and SEO
@@ -429,7 +436,7 @@ export default async function Home({
                             style={{
                               height: "100%",
                               width: `${Math.max(4, Math.round((vph(v) / maxVph) * 100))}%`,
-                              background: "var(--teal-600)",
+                              background: "var(--green-600)",
                               borderRadius: 999,
                             }}
                           />
